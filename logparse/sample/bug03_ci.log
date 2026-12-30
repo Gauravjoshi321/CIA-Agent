@@ -1,0 +1,362 @@
+2026-12-20T18:46:00.3535746Z Current runner version: '2.338.2'
+2026-12-20T18:46:00.3561411Z ##[group]Runner Image Provisioner
+2026-12-20T18:46:00.3562253Z Hosted Compute Agent
+2026-12-20T18:46:00.3562898Z Version: 20261207.648
+2026-12-20T18:46:00.3563527Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-20T18:46:00.3564242Z Build Date: 2026-12-07T12:11:09Z
+2026-12-20T18:46:00.3564912Z Worker ID: {803b1b14-94e2-4d32-96fd-c54fd66ec783}
+2026-12-20T18:46:00.3565619Z Region: canadaeast
+2026-12-20T18:46:00.3566456Z Cloud: Azure
+2026-12-20T18:46:00.3567065Z ##[endgroup]
+2026-12-20T18:46:00.3568625Z ##[group]Operating System
+2026-12-20T18:46:00.3569241Z Ubuntu
+2026-12-20T18:46:00.3569736Z 26.04.1
+2026-12-20T18:46:00.3570243Z LTS
+2026-12-20T18:46:00.3570758Z ##[endgroup]
+2026-12-20T18:46:00.3571261Z ##[group]Runner Image
+2026-12-20T18:46:00.3571899Z Image: ubuntu-26.04
+2026-12-20T18:46:00.3572434Z Version: 20261214.36.1
+2026-12-20T18:46:00.3573757Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-20T18:46:00.3575138Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-20T18:46:00.3576393Z ##[endgroup]
+2026-12-20T18:46:00.3577580Z ##[group]GITHUB_TOKEN Permissions
+2026-12-20T18:46:00.3580061Z Contents: read
+2026-12-20T18:46:00.3580914Z Metadata: read
+2026-12-20T18:46:00.3581501Z Packages: read
+2026-12-20T18:46:00.3582023Z ##[endgroup]
+2026-12-20T18:46:00.3584196Z Secret source: Actions
+2026-12-20T18:46:00.3585084Z Cache mode: write
+2026-12-20T18:46:00.3586093Z Prepare workflow directory
+2026-12-20T18:46:00.3911455Z Prepare all required actions
+2026-12-20T18:46:00.3963325Z Getting action download info
+2026-12-20T18:46:00.7102122Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-20T18:46:00.8248356Z Download action repository 'astral-sh/setup-uv@v6' (SHA:d0cc045d04ccac9d8b7881df0226f9e82c39688e)
+2026-12-20T18:46:01.3421921Z Complete job name: test
+2026-12-20T18:46:01.4185474Z ##[group]Run actions/checkout@v4
+2026-12-20T18:46:01.4186453Z with:
+2026-12-20T18:46:01.4187061Z   repository: Gauravjoshi321/buggy_shop
+2026-12-20T18:46:01.4191117Z   token: ***
+2026-12-20T18:46:01.4191626Z   ssh-strict: true
+2026-12-20T18:46:01.4192138Z   ssh-user: git
+2026-12-20T18:46:01.4192641Z   persist-credentials: true
+2026-12-20T18:46:01.4193199Z   clean: true
+2026-12-20T18:46:01.4193732Z   sparse-checkout-cone-mode: true
+2026-12-20T18:46:01.4194348Z   fetch-depth: 1
+2026-12-20T18:46:01.4194853Z   fetch-tags: false
+2026-12-20T18:46:01.4195362Z   show-progress: true
+2026-12-20T18:46:01.4195878Z   lfs: false
+2026-12-20T18:46:01.4196654Z   submodules: false
+2026-12-20T18:46:01.4197286Z   set-safe-directory: true
+2026-12-20T18:46:01.4197892Z   allow-unsafe-pr-checkout: false
+2026-12-20T18:46:01.4198745Z ##[endgroup]
+2026-12-20T18:46:01.5265929Z Syncing repository: Gauravjoshi321/buggy_shop
+2026-12-20T18:46:01.5269808Z ##[group]Getting Git version info
+2026-12-20T18:46:01.5271865Z Working directory is '/home/runner/work/buggy_shop/buggy_shop'
+2026-12-20T18:46:01.5274354Z [command]/usr/bin/git version
+2026-12-20T18:46:01.5275326Z git version 2.56.1
+2026-12-20T18:46:01.5278452Z ##[endgroup]
+2026-12-20T18:46:01.5287258Z Temporarily overriding HOME='/home/runner/work/_temp/ddd6bd33-6ca2-403f-9665-1c0d1e817396' before making global git config changes
+2026-12-20T18:46:01.5289497Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-20T18:46:01.5291268Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/buggy_shop/buggy_shop
+2026-12-20T18:46:01.5331146Z Deleting the contents of '/home/runner/work/buggy_shop/buggy_shop'
+2026-12-20T18:46:01.5334201Z ##[group]Initializing the repository
+2026-12-20T18:46:01.5338974Z [command]/usr/bin/git init /home/runner/work/buggy_shop/buggy_shop
+2026-12-20T18:46:01.5436482Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-20T18:46:01.5438845Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-20T18:46:01.5441019Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-20T18:46:01.5442696Z hint: call:
+2026-12-20T18:46:01.5443556Z hint:
+2026-12-20T18:46:01.5444581Z hint: 	git config --global init.defaultBranch <name>
+2026-12-20T18:46:01.5445740Z hint:
+2026-12-20T18:46:01.5447034Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-20T18:46:01.5448593Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-20T18:46:01.5449896Z hint:
+2026-12-20T18:46:01.5450659Z hint: 	git branch -m <name>
+2026-12-20T18:46:01.5451545Z hint:
+2026-12-20T18:46:01.5452627Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-20T18:46:01.5454338Z Initialized empty Git repository in /home/runner/work/buggy_shop/buggy_shop/.git/
+2026-12-20T18:46:01.5457462Z [command]/usr/bin/git remote add origin https://github.com/Gauravjoshi321/buggy_shop
+2026-12-20T18:46:01.5510211Z ##[endgroup]
+2026-12-20T18:46:01.5511549Z ##[group]Disabling automatic garbage collection
+2026-12-20T18:46:01.5522360Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-20T18:46:01.5560307Z ##[endgroup]
+2026-12-20T18:46:01.5561579Z ##[group]Setting up auth
+2026-12-20T18:46:01.5567002Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-20T18:46:01.5618855Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-20T18:46:01.6024857Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-20T18:46:01.6105937Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-20T18:46:01.6333689Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-20T18:46:01.6363999Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-20T18:46:01.6585897Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-20T18:46:01.6643283Z ##[endgroup]
+2026-12-20T18:46:01.6644457Z ##[group]Fetching the repository
+2026-12-20T18:46:01.6652472Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +419da11efc40059f87d25aa97238bd4673b7e2ec:refs/remotes/origin/bug/03
+2026-12-20T18:46:01.9368241Z From https://github.com/Gauravjoshi321/buggy_shop
+2026-12-20T18:46:01.9370866Z  * [new ref]         419da11efc40059f87d25aa97238bd4673b7e2ec -> origin/bug/03
+2026-12-20T18:46:01.9376634Z ##[endgroup]
+2026-12-20T18:46:01.9378810Z ##[group]Determining the checkout info
+2026-12-20T18:46:01.9381338Z ##[endgroup]
+2026-12-20T18:46:01.9387797Z [command]/usr/bin/git sparse-checkout disable
+2026-12-20T18:46:01.9435646Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-20T18:46:01.9470815Z ##[group]Checking out the ref
+2026-12-20T18:46:01.9474919Z [command]/usr/bin/git checkout --progress --force -B bug/03 refs/remotes/origin/bug/03
+2026-12-20T18:46:01.9544291Z Switched to a new branch 'bug/03'
+2026-12-20T18:46:01.9553515Z branch 'bug/03' set up to track 'origin/bug/03'.
+2026-12-20T18:46:01.9558860Z ##[endgroup]
+2026-12-20T18:46:01.9598395Z [command]/usr/bin/git log -1 --format=%H
+2026-12-20T18:46:01.9618001Z 419da11efc40059f87d25aa97238bd4673b7e2ec
+2026-12-20T18:46:02.0043938Z ##[group]Run astral-sh/setup-uv@v6
+2026-12-20T18:46:02.0045157Z with:
+2026-12-20T18:46:02.0046064Z   enable-cache: true
+2026-12-20T18:46:02.0047222Z   activate-environment: false
+2026-12-20T18:46:02.0048645Z   working-directory: /home/runner/work/buggy_shop/buggy_shop
+2026-12-20T18:46:02.0050152Z   server-url: https://github.com
+2026-12-20T18:46:02.0060675Z   github-token: ***
+2026-12-20T18:46:02.0063034Z   cache-dependency-glob: **/*requirements*.txt
+**/*requirements*.in
+**/*constraints*.txt
+**/*constraints*.in
+**/pyproject.toml
+**/uv.lock
+**/*.py.lock
+
+2026-12-20T18:46:02.0065620Z   restore-cache: true
+2026-12-20T18:46:02.0066721Z   save-cache: true
+2026-12-20T18:46:02.0067673Z   prune-cache: true
+2026-12-20T18:46:02.0068671Z   ignore-nothing-to-cache: false
+2026-12-20T18:46:02.0069869Z   ignore-empty-workdir: false
+2026-12-20T18:46:02.0071047Z   add-problem-matchers: true
+2026-12-20T18:46:02.0072144Z ##[endgroup]
+2026-12-20T18:46:02.2036894Z (node:2321) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-20T18:46:02.2038514Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-20T18:46:02.2150166Z Trying to find version for uv in: /home/runner/work/buggy_shop/buggy_shop/uv.toml
+2026-12-20T18:46:02.2152302Z Could not find file: /home/runner/work/buggy_shop/buggy_shop/uv.toml
+2026-12-20T18:46:02.2153684Z Trying to find version for uv in: /home/runner/work/buggy_shop/buggy_shop/pyproject.toml
+2026-12-20T18:46:02.2171066Z Could not determine uv version from uv.toml or pyproject.toml. Falling back to latest.
+2026-12-20T18:46:02.2173135Z Getting latest version from GitHub API...
+2026-12-20T18:46:02.5701787Z manifest-file not provided, reading from local file.
+2026-12-20T18:46:02.5755433Z manifest-file does not contain version 0.14.0, arch x86_64, platform unknown-linux-gnu. Falling back to GitHub releases.
+2026-12-20T18:46:02.5757861Z Downloading uv from "https://github.com/astral-sh/uv/releases/download/0.14.0/uv-x86_64-unknown-linux-gnu.tar.gz" ...
+2026-12-20T18:46:02.9049623Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/b34df6fb-0b14-4696-89d9-c6385d1ec176 -f /home/runner/work/_temp/1b7cca75-72a2-4ee2-b33b-fde4ce7c5a0c
+2026-12-20T18:46:03.1901404Z Added /home/runner/.local/bin to the path
+2026-12-20T18:46:03.1902903Z Added /opt/hostedtoolcache/uv/0.14.0/x86_64 to the path
+2026-12-20T18:46:03.1928814Z Set UV_CACHE_DIR to /home/runner/work/_temp/setup-uv-cache
+2026-12-20T18:46:03.1929597Z Successfully installed uv version 0.14.0
+2026-12-20T18:46:03.1931967Z Searching files using cache dependency glob: /home/runner/work/buggy_shop/buggy_shop/**/*requirements*.txt,/home/runner/work/buggy_shop/buggy_shop/**/*requirements*.in,/home/runner/work/buggy_shop/buggy_shop/**/*constraints*.txt,/home/runner/work/buggy_shop/buggy_shop/**/*constraints*.in,/home/runner/work/buggy_shop/buggy_shop/**/pyproject.toml,/home/runner/work/buggy_shop/buggy_shop/**/uv.lock,/home/runner/work/buggy_shop/buggy_shop/**/*.py.lock
+2026-12-20T18:46:03.2109416Z /home/runner/work/buggy_shop/buggy_shop/pyproject.toml
+2026-12-20T18:46:03.2145743Z /home/runner/work/buggy_shop/buggy_shop/uv.lock
+2026-12-20T18:46:03.2153831Z Found 2 files to hash.
+2026-12-20T18:46:03.3293589Z Trying to restore uv cache from GitHub Actions cache with key: setup-uv-1-x86_64-unknown-linux-gnu-unknown-pruned-a5c4bf95757bae2349c07a6509cfac70cc682b542db7a8ce74e17345b56d248d
+2026-12-20T18:46:03.4461192Z Cache hit for: setup-uv-1-x86_64-unknown-linux-gnu-unknown-pruned-a5c4bf95757bae2349c07a6509cfac70cc682b542db7a8ce74e17345b56d248d
+2026-12-20T18:46:03.4606510Z (node:2321) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-20T18:46:03.6257561Z Received 3717 of 3717 (100.0%), 0.1 MBs/sec
+2026-12-20T18:46:03.6258270Z Cache Size: ~0 MB (3717 B)
+2026-12-20T18:46:03.6294148Z [command]/usr/bin/tar -xf /home/runner/work/_temp/b48778bc-c9d4-44ea-ae68-c52f98b2f66d/cache.tzst -P -C /home/runner/work/buggy_shop/buggy_shop --use-compress-program unzstd
+2026-12-20T18:46:03.6356839Z Cache restored successfully
+2026-12-20T18:46:03.6361322Z uv cache restored from GitHub Actions cache with key: setup-uv-1-x86_64-unknown-linux-gnu-unknown-pruned-a5c4bf95757bae2349c07a6509cfac70cc682b542db7a8ce74e17345b56d248d
+2026-12-20T18:46:03.6490060Z ##[group]Run uv sync --locked
+2026-12-20T18:46:03.6490514Z [36;1muv sync --locked[0m
+2026-12-20T18:46:03.6522919Z shell: /usr/bin/bash -e {0}
+2026-12-20T18:46:03.6523258Z env:
+2026-12-20T18:46:03.6523590Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-20T18:46:03.6523948Z ##[endgroup]
+2026-12-20T18:46:03.8498859Z Downloading cpython-3.12.16-linux-x86_64-gnu (download) (29.6MiB)
+2026-12-20T18:46:04.4950489Z  Downloaded cpython-3.12.16-linux-x86_64-gnu (download)
+2026-12-20T18:46:04.6755781Z Using CPython 3.12.16
+2026-12-20T18:46:04.6756354Z Creating virtual environment at: .venv
+2026-12-20T18:46:04.6770318Z Resolved 8 packages in 0.61ms
+2026-12-20T18:46:04.6962220Z    Building buggy_shop @ file:///home/runner/work/buggy_shop/buggy_shop
+2026-12-20T18:46:04.7392846Z Downloading pygments (1.2MiB)
+2026-12-20T18:46:04.7393805Z Downloading ruff (10.2MiB)
+2026-12-20T18:46:04.9151340Z  Downloaded pygments
+2026-12-20T18:46:04.9359283Z  Downloaded ruff
+2026-12-20T18:46:05.1116104Z       Built buggy_shop @ file:///home/runner/work/buggy_shop/buggy_shop
+2026-12-20T18:46:05.1159183Z Prepared 7 packages in 438ms
+2026-12-20T18:46:05.1413120Z Installed 7 packages in 25ms
+2026-12-20T18:46:05.1414066Z  + buggy_shop==0.1.0 (from file:///home/runner/work/buggy_shop/buggy_shop)
+2026-12-20T18:46:05.1414671Z  + iniconfig==2.3.1
+2026-12-20T18:46:05.1415003Z  + packaging==26.4
+2026-12-20T18:46:05.1415358Z  + pluggy==1.7.0
+2026-12-20T18:46:05.1415685Z  + pygments==2.21.0
+2026-12-20T18:46:05.1416054Z  + pytest==9.2.0
+2026-12-20T18:46:05.1416592Z  + ruff==0.17.7
+2026-12-20T18:46:05.1515205Z ##[group]Run uv run ruff check .
+2026-12-20T18:46:05.1515526Z [36;1muv run ruff check .[0m
+2026-12-20T18:46:05.1542253Z shell: /usr/bin/bash -e {0}
+2026-12-20T18:46:05.1542553Z env:
+2026-12-20T18:46:05.1542821Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-20T18:46:05.1543138Z ##[endgroup]
+2026-12-20T18:46:05.2529478Z All checks passed!
+2026-12-20T18:46:05.2615788Z ##[group]Run uv run pytest -v --tb=short
+2026-12-20T18:46:05.2616161Z [36;1muv run pytest -v --tb=short[0m
+2026-12-20T18:46:05.2643034Z shell: /usr/bin/bash -e {0}
+2026-12-20T18:46:05.2643358Z env:
+2026-12-20T18:46:05.2643627Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-20T18:46:05.2643943Z ##[endgroup]
+2026-12-20T18:46:05.9535547Z ============================= test session starts ==============================
+2026-12-20T18:46:05.9949482Z platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/runner/work/buggy_shop/buggy_shop/.venv/bin/python
+2026-12-20T18:46:05.9950107Z cachedir: .pytest_cache
+2026-12-20T18:46:05.9950404Z rootdir: /home/runner/work/buggy_shop/buggy_shop
+2026-12-20T18:46:05.9950724Z configfile: pyproject.toml
+2026-12-20T18:46:05.9950974Z testpaths: tests
+2026-12-20T18:46:05.9951203Z collecting ... collected 54 items
+2026-12-20T18:46:05.9951378Z 
+2026-12-20T18:46:05.9956497Z tests/test_cart.py::test_new_cart_is_empty PASSED                        [  1%]
+2026-12-20T18:46:05.9961961Z tests/test_cart.py::test_add_defaults_to_one PASSED                      [  3%]
+2026-12-20T18:46:05.9966931Z tests/test_cart.py::test_add_same_product_merges_into_one_line PASSED    [  5%]
+2026-12-20T18:46:05.9973133Z tests/test_cart.py::test_add_rejects_non_positive_quantity[0] PASSED     [  7%]
+2026-12-20T18:46:05.9978900Z tests/test_cart.py::test_add_rejects_non_positive_quantity[-1] PASSED    [  9%]
+2026-12-20T18:46:05.9984290Z tests/test_cart.py::test_subtotal_sums_all_lines PASSED                  [ 11%]
+2026-12-20T18:46:05.9988913Z tests/test_cart.py::test_line_total_is_price_times_quantity PASSED       [ 12%]
+2026-12-20T18:46:05.9993935Z tests/test_cart.py::test_update_quantity_sets_exact_value PASSED         [ 14%]
+2026-12-20T18:46:05.9998808Z tests/test_cart.py::test_update_quantity_to_zero_removes_line PASSED     [ 16%]
+2026-12-20T18:46:06.0003898Z tests/test_cart.py::test_update_quantity_negative_is_rejected_and_keeps_line PASSED [ 18%]
+2026-12-20T18:46:06.0008782Z tests/test_cart.py::test_remove_takes_product_out PASSED                 [ 20%]
+2026-12-20T18:46:06.0013423Z tests/test_cart.py::test_update_or_remove_missing_product_raises PASSED  [ 22%]
+2026-12-20T18:46:06.0018367Z tests/test_cart.py::test_changing_lines_copy_does_not_change_cart PASSED [ 24%]
+2026-12-20T18:46:06.0023186Z tests/test_cart.py::test_carts_do_not_share_state PASSED                 [ 25%]
+2026-12-20T18:46:06.0027640Z tests/test_catalog.py::test_product_price_is_converted_to_decimal PASSED [ 27%]
+2026-12-20T18:46:06.0031557Z tests/test_catalog.py::test_product_rejects_negative_price PASSED        [ 29%]
+2026-12-20T18:46:06.0036983Z tests/test_catalog.py::test_catalog_finds_product_by_sku PASSED          [ 31%]
+2026-12-20T18:46:06.0043538Z tests/test_catalog.py::test_catalog_unknown_sku_raises PASSED            [ 33%]
+2026-12-20T18:46:06.0162467Z tests/test_coupons.py::test_percent_coupon FAILED                        [ 35%]
+2026-12-20T18:46:06.0168033Z tests/test_coupons.py::test_flat_coupon PASSED                           [ 37%]
+2026-12-20T18:46:06.0172905Z tests/test_coupons.py::test_flat_coupon_never_exceeds_subtotal PASSED    [ 38%]
+2026-12-20T18:46:06.0178208Z tests/test_coupons.py::test_min_spend_exactly_met_is_valid PASSED        [ 40%]
+2026-12-20T18:46:06.0183215Z tests/test_coupons.py::test_below_min_spend_is_rejected PASSED           [ 42%]
+2026-12-20T18:46:06.0205107Z tests/test_coupons.py::test_coupon_valid_on_its_expiry_date FAILED       [ 44%]
+2026-12-20T18:46:06.0210801Z tests/test_coupons.py::test_expired_coupon_is_rejected PASSED            [ 46%]
+2026-12-20T18:46:06.0216155Z tests/test_coupons.py::test_percent_out_of_range_is_invalid[0] PASSED    [ 48%]
+2026-12-20T18:46:06.0221249Z tests/test_coupons.py::test_percent_out_of_range_is_invalid[101] PASSED  [ 50%]
+2026-12-20T18:46:06.0226796Z tests/test_coupons.py::test_percent_out_of_range_is_invalid[-5] PASSED   [ 51%]
+2026-12-20T18:46:06.0232957Z tests/test_coupons.py::test_unknown_coupon_kind_is_invalid PASSED        [ 53%]
+2026-12-20T18:46:06.0240887Z tests/test_inventory.py::test_reserve_reduces_stock PASSED               [ 55%]
+2026-12-20T18:46:06.0244264Z tests/test_inventory.py::test_reserve_more_than_available_raises_and_keeps_stock PASSED [ 57%]
+2026-12-20T18:46:06.0248937Z tests/test_inventory.py::test_release_returns_stock PASSED               [ 59%]
+2026-12-20T18:46:06.0254486Z tests/test_inventory.py::test_non_positive_quantity_is_rejected[0] PASSED [ 61%]
+2026-12-20T18:46:06.0259734Z tests/test_inventory.py::test_non_positive_quantity_is_rejected[-1] PASSED [ 62%]
+2026-12-20T18:46:06.0263980Z tests/test_inventory.py::test_unknown_sku_has_zero_stock PASSED          [ 64%]
+2026-12-20T18:46:06.0269268Z tests/test_inventory.py::test_inventory_copies_the_stock_dict PASSED     [ 66%]
+2026-12-20T18:46:06.0273263Z tests/test_money.py::test_to_money_accepts_str_int_and_decimal PASSED    [ 68%]
+2026-12-20T18:46:06.0277674Z tests/test_money.py::test_to_money_rejects_float PASSED                  [ 70%]
+2026-12-20T18:46:06.0283413Z tests/test_money.py::test_round_money_rounds_half_up_to_two_places[1.845-1.85] PASSED [ 72%]
+2026-12-20T18:46:06.0288704Z tests/test_money.py::test_round_money_rounds_half_up_to_two_places[1.844-1.84] PASSED [ 74%]
+2026-12-20T18:46:06.0293733Z tests/test_money.py::test_round_money_rounds_half_up_to_two_places[2.675-2.68] PASSED [ 75%]
+2026-12-20T18:46:06.0299245Z tests/test_money.py::test_round_money_rounds_half_up_to_two_places[0.004-0.00] PASSED [ 77%]
+2026-12-20T18:46:06.0304233Z tests/test_money.py::test_round_money_rounds_half_up_to_two_places[10-10.00] PASSED [ 79%]
+2026-12-20T18:46:06.0322561Z tests/test_money.py::test_percent_of_is_unrounded FAILED                 [ 81%]
+2026-12-20T18:46:06.0343471Z tests/test_orders.py::test_checkout_reserves_stock_and_prices_order FAILED [ 83%]
+2026-12-20T18:46:06.0364036Z tests/test_orders.py::test_checkout_with_coupon FAILED                   [ 85%]
+2026-12-20T18:46:06.0369025Z tests/test_orders.py::test_empty_cart_cannot_check_out PASSED            [ 87%]
+2026-12-20T18:46:06.0374072Z tests/test_orders.py::test_out_of_stock_releases_earlier_reservations PASSED [ 88%]
+2026-12-20T18:46:06.0382368Z tests/test_orders.py::test_invalid_coupon_releases_all_stock PASSED      [ 90%]
+2026-12-20T18:46:06.0401339Z tests/test_pricing.py::test_price_without_coupon FAILED                  [ 92%]
+2026-12-20T18:46:06.0420440Z tests/test_pricing.py::test_discount_is_applied_before_tax FAILED        [ 94%]
+2026-12-20T18:46:06.0437297Z tests/test_pricing.py::test_tax_rounds_half_up FAILED                    [ 96%]
+2026-12-20T18:46:06.0443262Z tests/test_pricing.py::test_total_equals_taxable_plus_tax PASSED         [ 98%]
+2026-12-20T18:46:06.0463705Z tests/test_pricing.py::test_coupon_requires_today PASSED                 [100%]
+2026-12-20T18:46:06.0464148Z 
+2026-12-20T18:46:06.0464358Z =================================== FAILURES ===================================
+2026-12-20T18:46:06.0464948Z _____________________________ test_percent_coupon ______________________________
+2026-12-20T18:46:06.0465399Z tests/test_coupons.py:12: in test_percent_coupon
+2026-12-20T18:46:06.0465792Z     assert discount_for(coupon, Decimal("200.00"), today) == Decimal("20.00")
+2026-12-20T18:46:06.0466608Z E   AssertionError: assert Decimal('2000.00') == Decimal('20.00')
+2026-12-20T18:46:06.0467510Z E    +  where Decimal('2000.00') = discount_for(Coupon(code='TEN', kind='percent', value=Decimal('10'), min_spend=Decimal('0.00'), expires_on=None), Decimal('200.00'), datetime.date(2026, 1, 15))
+2026-12-20T18:46:06.0468176Z E    +    where Decimal('200.00') = Decimal('200.00')
+2026-12-20T18:46:06.0468485Z E    +  and   Decimal('20.00') = Decimal('20.00')
+2026-12-20T18:46:06.0468846Z _____________________ test_coupon_valid_on_its_expiry_date _____________________
+2026-12-20T18:46:06.0469268Z tests/test_coupons.py:38: in test_coupon_valid_on_its_expiry_date
+2026-12-20T18:46:06.0469681Z     assert discount_for(coupon, Decimal("100.00"), today) == Decimal("5.00")
+2026-12-20T18:46:06.0470279Z E   AssertionError: assert Decimal('500.00') == Decimal('5.00')
+2026-12-20T18:46:06.0471042Z E    +  where Decimal('500.00') = discount_for(Coupon(code='LASTDAY', kind='percent', value=Decimal('5'), min_spend=Decimal('0.00'), expires_on=datetime.date(2026, 1, 15)), Decimal('100.00'), datetime.date(2026, 1, 15))
+2026-12-20T18:46:06.0471744Z E    +    where Decimal('100.00') = Decimal('100.00')
+2026-12-20T18:46:06.0472041Z E    +  and   Decimal('5.00') = Decimal('5.00')
+2026-12-20T18:46:06.0472383Z _________________________ test_percent_of_is_unrounded _________________________
+2026-12-20T18:46:06.0472767Z tests/test_money.py:30: in test_percent_of_is_unrounded
+2026-12-20T18:46:06.0473115Z     assert percent_of(Decimal("10.25"), 18) == Decimal("1.845")
+2026-12-20T18:46:06.0473485Z E   AssertionError: assert Decimal('184.50') == Decimal('1.845')
+2026-12-20T18:46:06.0473871Z E    +  where Decimal('184.50') = percent_of(Decimal('10.25'), 18)
+2026-12-20T18:46:06.0474204Z E    +    where Decimal('10.25') = Decimal('10.25')
+2026-12-20T18:46:06.0474497Z E    +  and   Decimal('1.845') = Decimal('1.845')
+2026-12-20T18:46:06.0474856Z ________________ test_checkout_reserves_stock_and_prices_order _________________
+2026-12-20T18:46:06.0475283Z tests/test_orders.py:20: in test_checkout_reserves_stock_and_prices_order
+2026-12-20T18:46:06.0475664Z     assert order.pricing.total == Decimal("77.29")
+2026-12-20T18:46:06.0476007Z E   AssertionError: assert Decimal('1244.50') == Decimal('77.29')
+2026-12-20T18:46:06.0476745Z E    +  where Decimal('1244.50') = PriceBreakdown(subtotal=Decimal('65.50'), discount=Decimal('0.00'), taxable=Decimal('65.50'), tax=Decimal('1179.00'), total=Decimal('1244.50')).total
+2026-12-20T18:46:06.0478571Z E    +    where PriceBreakdown(subtotal=Decimal('65.50'), discount=Decimal('0.00'), taxable=Decimal('65.50'), tax=Decimal('1179.00'), total=Decimal('1244.50')) = Order(order_id='ORD-1', lines=(OrderLine(sku='PEN', quantity=2), OrderLine(sku='NBK', quantity=1)), pricing=PriceBreakdown(subtotal=Decimal('65.50'), discount=Decimal('0.00'), taxable=Decimal('65.50'), tax=Decimal('1179.00'), total=Decimal('1244.50'))).pricing
+2026-12-20T18:46:06.0479844Z E    +  and   Decimal('77.29') = Decimal('77.29')
+2026-12-20T18:46:06.0480185Z __________________________ test_checkout_with_coupon ___________________________
+2026-12-20T18:46:06.0480561Z tests/test_orders.py:28: in test_checkout_with_coupon
+2026-12-20T18:46:06.0480883Z     assert order.pricing.total == Decimal("69.56")
+2026-12-20T18:46:06.0481239Z E   AssertionError: assert Decimal('-11200.50') == Decimal('69.56')
+2026-12-20T18:46:06.0481914Z E    +  where Decimal('-11200.50') = PriceBreakdown(subtotal=Decimal('65.50'), discount=Decimal('655.00'), taxable=Decimal('-589.50'), tax=Decimal('-10611.00'), total=Decimal('-11200.50')).total
+2026-12-20T18:46:06.0483484Z E    +    where PriceBreakdown(subtotal=Decimal('65.50'), discount=Decimal('655.00'), taxable=Decimal('-589.50'), tax=Decimal('-10611.00'), total=Decimal('-11200.50')) = Order(order_id='ORD-2', lines=(OrderLine(sku='PEN', quantity=2), OrderLine(sku='NBK', quantity=1)), pricing=PriceBreakdown(subtotal=Decimal('65.50'), discount=Decimal('655.00'), taxable=Decimal('-589.50'), tax=Decimal('-10611.00'), total=Decimal('-11200.50'))).pricing
+2026-12-20T18:46:06.0484688Z E    +  and   Decimal('69.56') = Decimal('69.56')
+2026-12-20T18:46:06.0485032Z __________________________ test_price_without_coupon ___________________________
+2026-12-20T18:46:06.0485411Z tests/test_pricing.py:12: in test_price_without_coupon
+2026-12-20T18:46:06.0485720Z     assert p.tax == Decimal("11.79")
+2026-12-20T18:46:06.0486036Z E   AssertionError: assert Decimal('1179.00') == Decimal('11.79')
+2026-12-20T18:46:06.0486967Z E    +  where Decimal('1179.00') = PriceBreakdown(subtotal=Decimal('65.50'), discount=Decimal('0.00'), taxable=Decimal('65.50'), tax=Decimal('1179.00'), total=Decimal('1244.50')).tax
+2026-12-20T18:46:06.0487567Z E    +  and   Decimal('11.79') = Decimal('11.79')
+2026-12-20T18:46:06.0488000Z _____________________ test_discount_is_applied_before_tax ______________________
+2026-12-20T18:46:06.0488415Z tests/test_pricing.py:19: in test_discount_is_applied_before_tax
+2026-12-20T18:46:06.0488748Z     assert p.discount == Decimal("6.55")
+2026-12-20T18:46:06.0489063Z E   AssertionError: assert Decimal('655.00') == Decimal('6.55')
+2026-12-20T18:46:06.0489711Z E    +  where Decimal('655.00') = PriceBreakdown(subtotal=Decimal('65.50'), discount=Decimal('655.00'), taxable=Decimal('-589.50'), tax=Decimal('-10611.00'), total=Decimal('-11200.50')).discount
+2026-12-20T18:46:06.0490313Z E    +  and   Decimal('6.55') = Decimal('6.55')
+2026-12-20T18:46:06.0490659Z ___________________________ test_tax_rounds_half_up ____________________________
+2026-12-20T18:46:06.0491022Z tests/test_pricing.py:29: in test_tax_rounds_half_up
+2026-12-20T18:46:06.0491371Z     assert p.tax == Decimal("1.85"), "10.25 * 18% = 1.845 rounds up"
+2026-12-20T18:46:06.0491713Z E   AssertionError: 10.25 * 18% = 1.845 rounds up
+2026-12-20T18:46:06.0492018Z E   assert Decimal('184.50') == Decimal('1.85')
+2026-12-20T18:46:06.0492598Z E    +  where Decimal('184.50') = PriceBreakdown(subtotal=Decimal('10.25'), discount=Decimal('0.00'), taxable=Decimal('10.25'), tax=Decimal('184.50'), total=Decimal('194.75')).tax
+2026-12-20T18:46:06.0493161Z E    +  and   Decimal('1.85') = Decimal('1.85')
+2026-12-20T18:46:06.0493478Z =========================== short test summary info ============================
+2026-12-20T18:46:06.0494022Z FAILED tests/test_coupons.py::test_percent_coupon - AssertionError: assert Decimal('2000.00') == Decimal('20.00')
+2026-12-20T18:46:06.0494825Z  +  where Decimal('2000.00') = discount_for(Coupon(code='TEN', kind='percent', value=Decimal('10'), min_spend=Decimal('0.00'), expires_on=None), Decimal('200.00'), datetime.date(2026, 1, 15))
+2026-12-20T18:46:06.0495436Z  +    where Decimal('200.00') = Decimal('200.00')
+2026-12-20T18:46:06.0495722Z  +  and   Decimal('20.00') = Decimal('20.00')
+2026-12-20T18:46:06.0496348Z FAILED tests/test_coupons.py::test_coupon_valid_on_its_expiry_date - AssertionError: assert Decimal('500.00') == Decimal('5.00')
+2026-12-20T18:46:06.0497459Z  +  where Decimal('500.00') = discount_for(Coupon(code='LASTDAY', kind='percent', value=Decimal('5'), min_spend=Decimal('0.00'), expires_on=datetime.date(2026, 1, 15)), Decimal('100.00'), datetime.date(2026, 1, 15))
+2026-12-20T18:46:06.0498138Z  +    where Decimal('100.00') = Decimal('100.00')
+2026-12-20T18:46:06.0498416Z  +  and   Decimal('5.00') = Decimal('5.00')
+2026-12-20T18:46:06.0498894Z FAILED tests/test_money.py::test_percent_of_is_unrounded - AssertionError: assert Decimal('184.50') == Decimal('1.845')
+2026-12-20T18:46:06.0499402Z  +  where Decimal('184.50') = percent_of(Decimal('10.25'), 18)
+2026-12-20T18:46:06.0499726Z  +    where Decimal('10.25') = Decimal('10.25')
+2026-12-20T18:46:06.0500001Z  +  and   Decimal('1.845') = Decimal('1.845')
+2026-12-20T18:46:06.0500528Z FAILED tests/test_orders.py::test_checkout_reserves_stock_and_prices_order - AssertionError: assert Decimal('1244.50') == Decimal('77.29')
+2026-12-20T18:46:06.0501386Z  +  where Decimal('1244.50') = PriceBreakdown(subtotal=Decimal('65.50'), discount=Decimal('0.00'), taxable=Decimal('65.50'), tax=Decimal('1179.00'), total=Decimal('1244.50')).total
+2026-12-20T18:46:06.0502898Z  +    where PriceBreakdown(subtotal=Decimal('65.50'), discount=Decimal('0.00'), taxable=Decimal('65.50'), tax=Decimal('1179.00'), total=Decimal('1244.50')) = Order(order_id='ORD-1', lines=(OrderLine(sku='PEN', quantity=2), OrderLine(sku='NBK', quantity=1)), pricing=PriceBreakdown(subtotal=Decimal('65.50'), discount=Decimal('0.00'), taxable=Decimal('65.50'), tax=Decimal('1179.00'), total=Decimal('1244.50'))).pricing
+2026-12-20T18:46:06.0504082Z  +  and   Decimal('77.29') = Decimal('77.29')
+2026-12-20T18:46:06.0504583Z FAILED tests/test_orders.py::test_checkout_with_coupon - AssertionError: assert Decimal('-11200.50') == Decimal('69.56')
+2026-12-20T18:46:06.0505488Z  +  where Decimal('-11200.50') = PriceBreakdown(subtotal=Decimal('65.50'), discount=Decimal('655.00'), taxable=Decimal('-589.50'), tax=Decimal('-10611.00'), total=Decimal('-11200.50')).total
+2026-12-20T18:46:06.0507221Z  +    where PriceBreakdown(subtotal=Decimal('65.50'), discount=Decimal('655.00'), taxable=Decimal('-589.50'), tax=Decimal('-10611.00'), total=Decimal('-11200.50')) = Order(order_id='ORD-2', lines=(OrderLine(sku='PEN', quantity=2), OrderLine(sku='NBK', quantity=1)), pricing=PriceBreakdown(subtotal=Decimal('65.50'), discount=Decimal('655.00'), taxable=Decimal('-589.50'), tax=Decimal('-10611.00'), total=Decimal('-11200.50'))).pricing
+2026-12-20T18:46:06.0508462Z  +  and   Decimal('69.56') = Decimal('69.56')
+2026-12-20T18:46:06.0508964Z FAILED tests/test_pricing.py::test_price_without_coupon - AssertionError: assert Decimal('1179.00') == Decimal('11.79')
+2026-12-20T18:46:06.0509749Z  +  where Decimal('1179.00') = PriceBreakdown(subtotal=Decimal('65.50'), discount=Decimal('0.00'), taxable=Decimal('65.50'), tax=Decimal('1179.00'), total=Decimal('1244.50')).tax
+2026-12-20T18:46:06.0510356Z  +  and   Decimal('11.79') = Decimal('11.79')
+2026-12-20T18:46:06.0510861Z FAILED tests/test_pricing.py::test_discount_is_applied_before_tax - AssertionError: assert Decimal('655.00') == Decimal('6.55')
+2026-12-20T18:46:06.0511702Z  +  where Decimal('655.00') = PriceBreakdown(subtotal=Decimal('65.50'), discount=Decimal('655.00'), taxable=Decimal('-589.50'), tax=Decimal('-10611.00'), total=Decimal('-11200.50')).discount
+2026-12-20T18:46:06.0614854Z  +  and   Decimal('6.55') = Decimal('6.55')
+2026-12-20T18:46:06.0615353Z FAILED tests/test_pricing.py::test_tax_rounds_half_up - AssertionError: 10.25 * 18% = 1.845 rounds up
+2026-12-20T18:46:06.0615856Z assert Decimal('184.50') == Decimal('1.85')
+2026-12-20T18:46:06.0616730Z  +  where Decimal('184.50') = PriceBreakdown(subtotal=Decimal('10.25'), discount=Decimal('0.00'), taxable=Decimal('10.25'), tax=Decimal('184.50'), total=Decimal('194.75')).tax
+2026-12-20T18:46:06.0617370Z  +  and   Decimal('1.85') = Decimal('1.85')
+2026-12-20T18:46:06.0617848Z ========================= 8 failed, 46 passed in 0.10s =========================
+2026-12-20T18:46:06.0935809Z ##[error]Process completed with exit code 1.
+2026-12-20T18:46:06.1245014Z Post job cleanup.
+2026-12-20T18:46:06.2106552Z [command]/usr/bin/git version
+2026-12-20T18:46:06.2147168Z git version 2.56.1
+2026-12-20T18:46:06.2182975Z Temporarily overriding HOME='/home/runner/work/_temp/0c8c142a-efdd-4e3b-8949-7e5c26bc0923' before making global git config changes
+2026-12-20T18:46:06.2184593Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-20T18:46:06.2187904Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/buggy_shop/buggy_shop
+2026-12-20T18:46:06.2254883Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-20T18:46:06.2289681Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-20T18:46:06.2564915Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-20T18:46:06.2603815Z http.https://github.com/.extraheader
+2026-12-20T18:46:06.2617371Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-20T18:46:06.3245079Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-20T18:46:06.3490086Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-20T18:46:06.3520872Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-20T18:46:06.4273631Z Cleaning up orphan processes
+2026-12-20T18:46:06.4594401Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, astral-sh/setup-uv@v6. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

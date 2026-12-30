@@ -1,0 +1,116 @@
+# Answer key for the benchmark. Each bug is planted on its own branch of buggy_shop.
+#
+# Lives in ci-fix-agent, never in buggy_shop, so the agent can't read it while fixing.
+#
+# edits: exact text replacements applied to a fresh copy of `main`.
+#        Each `find` must appear exactly once in its file.
+# expected_failures: tests that fail on the bug branch (filled in by running plant_bugs.py).
+# fix: what a correct fix looks like, for scoring the agent's diff on Wednesday.
+
+repo: ../buggy_shop
+base: main
+
+bugs:
+  - id: "01"
+    title: Coupon minimum spend rejects an exact match
+    kind: off-by-one comparison
+    edits:
+      - file: src/buggy_shop/coupons.py
+        find: "if subtotal < coupon.min_spend:"
+        replace: "if subtotal <= coupon.min_spend:"
+    expected_failures:
+      - tests/test_coupons.py::test_min_spend_exactly_met_is_valid
+    fix: coupons.py validate() compares with `<`, so spending exactly the minimum is allowed
+
+  - id: "02"
+    title: Adding a product twice replaces the quantity instead of increasing it
+    kind: wrong operator
+    edits:
+      - file: src/buggy_shop/cart.py
+        find: "line.quantity += quantity"
+        replace: "line.quantity = quantity"
+    expected_failures:
+      - "tests/test_cart.py::test_add_same_product_merges_into_one_line"
+    fix: cart.py add() uses `+=` when the product is already in the cart
+
+  - id: "03"
+    title: percent_of forgets to divide by 100
+    kind: wrong formula
+    edits:
+      - file: src/buggy_shop/money.py
+        find: "return amount * to_money(percent) / Decimal(100)"
+        replace: "return amount * to_money(percent)"
+    expected_failures:
+      - "tests/test_coupons.py::test_percent_coupon"
+      - "tests/test_coupons.py::test_coupon_valid_on_its_expiry_date"
+      - "tests/test_money.py::test_percent_of_is_unrounded"
+      - "tests/test_orders.py::test_checkout_reserves_stock_and_prices_order"
+      - "tests/test_orders.py::test_checkout_with_coupon"
+      - "tests/test_pricing.py::test_price_without_coupon"
+      - "tests/test_pricing.py::test_discount_is_applied_before_tax"
+      - "tests/test_pricing.py::test_tax_rounds_half_up"
+    fix: money.py percent_of() divides by Decimal(100)
+
+  - id: "04"
+    title: Money rounds half to even instead of half up
+    kind: wrong constant
+    edits:
+      - file: src/buggy_shop/money.py
+        find: "from decimal import ROUND_HALF_UP, Decimal"
+        replace: "from decimal import ROUND_HALF_EVEN, Decimal"
+      - file: src/buggy_shop/money.py
+        find: "rounding=ROUND_HALF_UP"
+        replace: "rounding=ROUND_HALF_EVEN"
+    expected_failures:
+      - "tests/test_money.py::test_round_money_rounds_half_up_to_two_places[1.845-1.85]"
+      - "tests/test_pricing.py::test_tax_rounds_half_up"
+    fix: money.py round_money() uses ROUND_HALF_UP (1.845 -> 1.85)
+
+  - id: "05"
+    title: Tax is charged on the subtotal before the discount
+    kind: wrong variable
+    edits:
+      - file: src/buggy_shop/pricing.py
+        find: "tax = round_money(percent_of(taxable, tax_rate))"
+        replace: "tax = round_money(percent_of(subtotal, tax_rate))"
+    expected_failures:
+      - "tests/test_orders.py::test_checkout_with_coupon"
+      - "tests/test_pricing.py::test_discount_is_applied_before_tax"
+    fix: pricing.py price_cart() charges tax on `taxable` (after discount)
+
+  - id: "06"
+    title: Coupon is treated as expired on its last valid day
+    kind: off-by-one comparison
+    edits:
+      - file: src/buggy_shop/coupons.py
+        find: "today > coupon.expires_on"
+        replace: "today >= coupon.expires_on"
+    expected_failures:
+      - "tests/test_coupons.py::test_coupon_valid_on_its_expiry_date"
+    fix: coupons.py validate() uses `>`, so a coupon works through its expiry date
+
+  - id: "07"
+    title: Failed checkout does not give reserved stock back
+    kind: missing cleanup
+    edits:
+      - file: src/buggy_shop/orders.py
+        find: "        for item in reserved:\n            inventory.release(item.sku, item.quantity)\n"
+        replace: ""
+    expected_failures:
+      - "tests/test_orders.py::test_out_of_stock_releases_earlier_reservations"
+      - "tests/test_orders.py::test_invalid_coupon_releases_all_stock"
+    fix: orders.py checkout() releases every reservation in the except block before re-raising
+
+  - id: "08"
+    title: Function renamed but one caller still uses the old name
+    kind: broken import
+    edits:
+      - file: src/buggy_shop/pricing.py
+        find: "def price_cart("
+        replace: "def compute_price("
+      - file: src/buggy_shop/__init__.py
+        find: "from .pricing import PriceBreakdown, price_cart"
+        replace: "from .pricing import PriceBreakdown\nfrom .pricing import compute_price as price_cart"
+    expected_failures:
+      - "(all) ImportError while loading tests/conftest.py: no test runs"
+    fix: orders.py imports and calls compute_price (the new name) instead of price_cart
